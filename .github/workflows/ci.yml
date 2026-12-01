@@ -28,15 +28,15 @@ jobs:
         with:
           config: auto
   
-trivy:
-    name: Trivy - dependency scan
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          severity: HIGH,CRITICAL
-          format: table
-          exit-code: '0'
+  trivy:
+      name: Trivy - dependency scan
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+        - uses: aquasecurity/trivy-action@v0.36.0
+          with:
+            scan-type: fs
+            scan-ref: .
+            severity: HIGH,CRITICAL
+            format: table
+            exit-code: '0'
